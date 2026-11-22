@@ -1,4 +1,4 @@
-import { broadcast, buildOnConnectHandler } from "./from-worker/facade";
+import { buildOnConnectHandler } from "./from-worker/facade";
 import { ToWorkerFunctions } from "./worker-operations";
 
 const coreModulePromise = import("./worker/core.js");
@@ -8,10 +8,8 @@ const beforeOnMessage = (): void => {
     .then(async (coreModule) => {
       await coreModule.loadWasms;
       console.log("Worker: Wasm files loaded");
-      broadcast("loadWasms");
       await coreModule.loadMmlhc;
       console.log("Worker: GHC is ready");
-      broadcast("loadGhc");
     })
     .catch((err) => {
       console.error("Worker: Error loading core module:", err);

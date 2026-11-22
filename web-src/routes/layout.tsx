@@ -35,7 +35,7 @@ export default component$(() => {
         loadWasms: () => {
           console.log("Main thread: Worker has loaded WASMs");
         },
-        loadGhc: () => {
+        ghcReady: () => {
           console.log("Main thread: Worker has loaded GHC");
           worker.call(
             "runMmlhc",

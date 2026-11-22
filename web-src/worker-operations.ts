@@ -1,6 +1,6 @@
 export interface FromWorkerFunctions {
   loadWasms: () => void;
-  loadGhc: () => void;
+  ghcReady: () => void;
   printedStdout: (result: string) => void;
   printedStderr: (result: string) => void;
 }

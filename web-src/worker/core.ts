@@ -33,6 +33,7 @@ export const loadWasms = Promise.all([
   bsdtar_wasi.fds[0] = new OpenFile(new File(rootfs_bytes, { readonly: true }));
   bsdtar_wasi.start(instance);
   console.log("Worker: Finished loading wasm files and extracting rootfs");
+  broadcast("loadWasms");
 });
 
 let runMmlhcCore: (
@@ -52,7 +53,7 @@ export const runMmlhc = async (
   }
   const result = await runMmlhcCore(ghcArgs, hsSrc);
   console.log("Worker: Finished runMmlhc with result:", result);
-  broadcast("loadGhc");
+  broadcast("ghcReady");
 };
 
 export const loadMmlhc = new Promise((resolve) => {
@@ -82,6 +83,7 @@ export const loadMmlhc = new Promise((resolve) => {
         console.log("Worker: Finished DyldJs.main");
         runMmlhcCore = await dyld.exportFuncs.mmlhcMain("/tmp/hslib/lib");
         console.log("Worker: Finished mmlhcMain");
+        broadcast("ghcReady");
         resolve(undefined);
       } catch (err) {
         console.error("Worker: Error in DyldJs.main:", err);
