@@ -1,15 +1,9 @@
-import {
-  component$,
-  Slot,
-  useStyles$,
-  useVisibleTask$,
-} from "@builder.io/qwik";
+import { component$, Slot, useVisibleTask$ } from "@builder.io/qwik";
 import { routeLoader$ } from "@builder.io/qwik-city";
 
 import Header from "../components/starter/header/header";
 import Footer from "../components/starter/footer/footer";
 
-import styles from "./styles.css?inline";
 import { ToWorkerFacade } from "../to-worker/facade";
 
 export const useServerTimeLoader = routeLoader$(() => {
@@ -19,7 +13,6 @@ export const useServerTimeLoader = routeLoader$(() => {
 });
 
 export default component$(() => {
-  useStyles$(styles);
   // This is essential for loading and connecting with the GHC worker.
   // eslint-disable-next-line qwik/no-use-visible-task
   useVisibleTask$(
